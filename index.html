@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>DUSTLINE APEX</title><meta name="description" content="Open-world offroad racing in your browser.">
+<link rel="manifest" href="manifest.json"><style>
+*{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden;background:#1a140d;font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;color:#fff}
+#game{position:fixed;inset:0}canvas{display:block}
+.panel{position:fixed;z-index:10}
+#menu{inset:0;display:flex;flex-direction:column;justify-content:center;padding:6vh 7vw;background:linear-gradient(90deg,rgba(12,9,5,.82),rgba(12,9,5,.35) 55%,transparent)}
+#menu h1{font-size:clamp(44px,9vw,110px);letter-spacing:.04em;line-height:.92;font-weight:900;text-shadow:0 4px 30px #000}
+#menu h1 span{color:#f59e0b}
+#menu p{margin:14px 0 26px;font-size:clamp(14px,2vw,19px);color:#fde68a;letter-spacing:.22em;text-transform:uppercase}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}
+button{background:rgba(20,16,10,.75);color:#fff;border:1px solid rgba(255,255,255,.35);padding:13px 22px;font-size:16px;font-weight:800;letter-spacing:.08em;cursor:pointer}
+button:hover,button.sel{background:#f59e0b;color:#1a140d;border-color:#f59e0b}
+input{background:rgba(0,0,0,.55);color:#fff;border:1px solid #888;padding:12px;font-size:16px;width:150px;text-transform:uppercase}
+#hud{inset:0;pointer-events:none;display:none}
+#speed{position:absolute;right:28px;bottom:24px;text-align:right;text-shadow:0 2px 12px #000}
+#speed b{font-size:64px}#speed small{font-size:16px;letter-spacing:.2em}
+#pos{position:absolute;left:28px;top:22px;font-size:30px;font-weight:900;text-shadow:0 2px 12px #000}
+#pos small{display:block;font-size:14px;letter-spacing:.18em;color:#fde68a}
+#ping{position:absolute;right:28px;top:22px;font-weight:800;text-shadow:0 2px 8px #000}
+#map{position:absolute;left:24px;bottom:24px;width:150px;height:150px;background:rgba(10,8,5,.55);border:1px solid rgba(255,255,255,.35)}
+#toast{position:absolute;left:50%;top:18%;transform:translateX(-50%);font-size:34px;font-weight:900;color:#fbbf24;text-shadow:0 3px 16px #000;opacity:0;transition:opacity .25s}
+#dashbar{position:absolute;right:30px;bottom:118px;width:170px;height:8px;background:rgba(255,255,255,.25)}
+#dashfill{height:100%;width:100%;background:#f59e0b}
+.touch{position:fixed;z-index:12;display:none;gap:10px}
+.touch button{width:68px;height:68px;border-radius:50%;padding:0;font-size:13px;background:rgba(15,12,8,.55)}
+#tleft{left:16px;bottom:190px}#tright{right:16px;bottom:190px;flex-direction:column;align-items:flex-end}
+@media(pointer:coarse){.touch.on{display:flex}#map{width:104px;height:104px;bottom:16px;left:14px}#speed b{font-size:44px}}
+</style></head><body>
+<div id="game"></div>
+<section id="menu" class="panel">
+<h1>DUSTLINE<br><span>APEX</span></h1><p>Open-world offroad racing</p>
+<div class="row" id="cars"></div>
+<div class="row"><button id="solo">SOLO RACE</button><button id="host">HOST</button><input id="code" placeholder="ROOM CODE"><button id="join">JOIN</button></div>
+<div class="row" id="quality"></div>
+<div id="room" style="font-weight:800;color:#fbbf24"></div>
+<p style="letter-spacing:0;text-transform:none;color:#e7e5e4;font-size:14px">WASD drive · Shift dash/ram · Space handbrake · C camera · R reset</p>
+</section>
+<section id="hud" class="panel"><div id="pos">1/6<small>LAP 1 · 0:00</small></div><div id="ping">SOLO</div><canvas id="map" width="300" height="300"></canvas>
+<div id="toast"></div><div id="dashbar"><div id="dashfill"></div></div><div id="speed"><b>0</b> <small>KM/H</small></div></section>
+<div class="touch" id="tleft"><button data-k="left">◀</button><button data-k="right">▶</button></div>
+<div class="touch" id="tright"><button data-k="dash">DASH</button><button data-k="gas">GAS</button><button data-k="brake">BRAKE</button></div>
+<script type="module" src="/src/main.js"></script></body></html>
